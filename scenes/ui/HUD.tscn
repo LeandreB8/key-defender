@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://cnmtxpjor7pkn"]
+
+[ext_resource type="Script" uid="uid://c2yyabokot6br" path="res://scripts/ui/HUD.gd" id="1_kw0id"]
+[ext_resource type="Texture2D" uid="uid://cfq8w7n2cykp2" path="res://assets/sprites/money.png" id="2_atyv1"]
+[ext_resource type="FontFile" uid="uid://qsu6o2ii3ba3" path="res://assets/fonts/Audiowide.ttf" id="3_6ll6g"]
+
+[node name="HUD" type="CanvasLayer" unique_id=339169422]
+script = ExtResource("1_kw0id")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1458394946]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1225445133]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="LeftBox" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1589051889]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/LeftBox" unique_id=939226870]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/LeftBox/HBoxContainer" unique_id=1974682149]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_horizontal = 10
+texture = ExtResource("2_atyv1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GoldLabel" type="Label" parent="MarginContainer/HBoxContainer/LeftBox/HBoxContainer" unique_id=1874903507]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_fonts/font = ExtResource("3_6ll6g")
+theme_override_font_sizes/font_size = 18
+text = "Or : 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterBox" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=2079191293]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="WaveLabel" type="Label" parent="MarginContainer/HBoxContainer/CenterBox" unique_id=1957238369]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_6ll6g")
+text = "Vague : 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="MarginContainer/HBoxContainer/CenterBox" unique_id=17795222]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_6ll6g")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightBox" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=36288829]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ModeLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/RightBox" unique_id=2049229842]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("3_6ll6g")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "[COMBAT]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1723894797]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WaveBanner" type="Label" parent="CenterContainer" unique_id=1501837617]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_6ll6g")
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://map_sector_infinite_001"]
+
+[ext_resource type="Script" path="res://scripts/core/LevelMap.gd" id="1_map"]
+[ext_resource type="Script" path="res://scripts/core/EnemyPath.gd" id="2_path"]
+[ext_resource type="PackedScene" uid="uid://dfcvmsyl2eibp" path="res://scenes/BaseCPU.tscn" id="3_cpu"]
+
+[sub_resource type="Curve2D" id="Curve2D_inf_topleft"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -80, 80, 0, 0, 0, 0, 200, 80, 0, 0, 0, 0, 280, 180, 0, 0, 0, 0, 420, 250, 0, 0, 0, 0, 576, 324)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_inf_topright"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1232, 80, 0, 0, 0, 0, 952, 80, 0, 0, 0, 0, 872, 180, 0, 0, 0, 0, 732, 250, 0, 0, 0, 0, 576, 324)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_inf_botleft"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -80, 568, 0, 0, 0, 0, 200, 568, 0, 0, 0, 0, 280, 468, 0, 0, 0, 0, 420, 398, 0, 0, 0, 0, 576, 324)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_inf_botright"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1232, 568, 0, 0, 0, 0, 952, 568, 0, 0, 0, 0, 872, 468, 0, 0, 0, 0, 732, 398, 0, 0, 0, 0, 576, 324)
+}
+point_count = 5
+
+[node name="MapSectorInfinite" type="Node2D"]
+script = ExtResource("1_map")
+cpu_position = Vector2(576, 324)
+
+[node name="Paths" type="Node2D" parent="."]
+
+[node name="PathTopLeft" type="Path2D" parent="Paths"]
+curve = SubResource("Curve2D_inf_topleft")
+script = ExtResource("2_path")
+
+[node name="PathTopRight" type="Path2D" parent="Paths"]
+curve = SubResource("Curve2D_inf_topright")
+script = ExtResource("2_path")
+
+[node name="PathBotLeft" type="Path2D" parent="Paths"]
+curve = SubResource("Curve2D_inf_botleft")
+script = ExtResource("2_path")
+
+[node name="PathBotRight" type="Path2D" parent="Paths"]
+curve = SubResource("Curve2D_inf_botright")
+script = ExtResource("2_path")
+
+[node name="Slots" type="Node2D" parent="."]
+
+[node name="BaseCPU" parent="." instance=ExtResource("3_cpu")]
+z_index = 100
+position = Vector2(576, 324)

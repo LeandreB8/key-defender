@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://ba522mvtvwo8y"]
+
+[ext_resource type="Script" uid="uid://jhisw8r41dgq" path="res://scripts/core/TowerSlot.gd" id="1_tu443"]
+[ext_resource type="Texture2D" uid="uid://bcvtyibs0idkg" path="res://assets/sprites/light_glow.png" id="2_77ocq"]
+[ext_resource type="FontFile" uid="uid://bagj0hqcn5c4o" path="res://assets/fonts/ShareTechMono.ttf" id="2_geiqt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_awxxt"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.043137, 0.070588, 0.141176, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.74, 0.97, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.65)
+shadow_size = 4
+
+[node name="TowerSlot" type="Node2D" unique_id=978739868]
+z_index = 40
+script = ExtResource("1_tu443")
+
+[node name="Base" type="Sprite2D" parent="." unique_id=771749075]
+scale = Vector2(0.08, 0.08)
+
+[node name="LevelPipsLabel" type="Label" parent="." unique_id=2026830332]
+offset_left = -65.0
+offset_top = -65.0
+offset_right = 65.0
+offset_bottom = -35.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1046610946]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -19.0
+offset_right = 90.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_awxxt")
+
+[node name="Label" type="RichTextLabel" parent="PanelContainer" unique_id=275491391]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_geiqt")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=974037616]
+energy = 1.5
+range_layer_min = -100
+range_item_cull_mask = 2
+texture = ExtResource("2_77ocq")
+texture_scale = 1.32

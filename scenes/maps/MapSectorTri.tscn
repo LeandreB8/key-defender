@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://map_sector_tri_003"]
+
+[ext_resource type="Script" uid="uid://c7pc8wcbj0wln" path="res://scripts/core/EnemyPath.gd" id="1_enemypath"]
+[ext_resource type="Script" path="res://scripts/core/LevelMap.gd" id="1_map"]
+[ext_resource type="PackedScene" uid="uid://ba522mvtvwo8y" path="res://scenes/towers/TowerSlot.tscn" id="2_slot"]
+[ext_resource type="PackedScene" uid="uid://2buuh0ow5g7c" path="res://scenes/towers/Tower.tscn" id="3_tower"]
+[ext_resource type="PackedScene" uid="uid://dfcvmsyl2eibp" path="res://scenes/BaseCPU.tscn" id="4_cpu"]
+
+[sub_resource type="Curve2D" id="Curve2D_tri_left"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -80, 560, 0, 0, 0, 0, 220, 560, 0, 0, 0, 0, 280, 500, 0, 0, 0, 0, 280, 380, 0, 0, 0, 0, 200, 320, 0, 0, 0, 0, 120, 320, 0, 0, 0, 0, 70, 270, 0, 0, 0, 0, 70, 210, 0, 0, 0, 0, 480, 210)
+}
+point_count = 9
+
+[sub_resource type="Curve2D" id="Curve2D_tri_right"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1232, 560, 0, 0, 0, 0, 932, 560, 0, 0, 0, 0, 872, 500, 0, 0, 0, 0, 872, 380, 0, 0, 0, 0, 952, 320, 0, 0, 0, 0, 1032, 320, 0, 0, 0, 0, 1082, 270, 0, 0, 0, 0, 1082, 210, 0, 0, 0, 0, 672, 210)
+}
+point_count = 9
+
+[sub_resource type="Curve2D" id="Curve2D_tri_bottom"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 576, 700, 0, 0, 0, 0, 576, 590, 0, 0, 0, 0, 480, 590, 0, 0, 0, 0, 480, 490, 0, 0, 0, 0, 610, 490, 0, 0, 0, 0, 610, 390, 0, 0, 0, 0, 576, 340, 0, 0, 0, 0, 576, 285)
+}
+point_count = 8
+
+[node name="MapSectorTri" type="Node2D"]
+script = ExtResource("1_map")
+cpu_position = Vector2(576, 210)
+
+[node name="Paths" type="Node2D" parent="."]
+
+[node name="PathLeft" type="Path2D" parent="Paths"]
+curve = SubResource("Curve2D_tri_left")
+script = ExtResource("1_enemypath")
+
+[node name="PathRight" type="Path2D" parent="Paths"]
+curve = SubResource("Curve2D_tri_right")
+script = ExtResource("1_enemypath")
+
+[node name="PathBottom" type="Path2D" parent="Paths"]
+curve = SubResource("Curve2D_tri_bottom")
+script = ExtResource("1_enemypath")
+
+[node name="Slots" type="Node2D" parent="."]
+
+[node name="TowerSlot1" parent="Slots" instance=ExtResource("2_slot")]
+position = Vector2(160, 430)
+tower_scene = ExtResource("3_tower")
+
+[node name="TowerSlot2" parent="Slots" instance=ExtResource("2_slot")]
+position = Vector2(992, 430)
+tower_scene = ExtResource("3_tower")
+
+[node name="TowerSlot3" parent="Slots" instance=ExtResource("2_slot")]
+position = Vector2(420, 430)
+tower_scene = ExtResource("3_tower")
+
+[node name="TowerSlot4" parent="Slots" instance=ExtResource("2_slot")]
+position = Vector2(732, 430)
+tower_scene = ExtResource("3_tower")
+
+[node name="TowerSlot5" parent="Slots" instance=ExtResource("2_slot")]
+position = Vector2(270, 135)
+tower_scene = ExtResource("3_tower")
+
+[node name="TowerSlot6" parent="Slots" instance=ExtResource("2_slot")]
+position = Vector2(882, 135)
+tower_scene = ExtResource("3_tower")
+
+[node name="BaseCPU" parent="." instance=ExtResource("4_cpu")]
+z_index = 100
+position = Vector2(576, 210)

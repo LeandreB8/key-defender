@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bbks2f83gbg47"]
+
+[ext_resource type="Script" uid="uid://tybl6gii26iq" path="res://scripts/core/Enemy.gd" id="1_hpe7p"]
+[ext_resource type="FontFile" uid="uid://bagj0hqcn5c4o" path="res://assets/fonts/ShareTechMono.ttf" id="2_8axbs"]
+[ext_resource type="Texture2D" uid="uid://bcvtyibs0idkg" path="res://assets/sprites/light_glow.png" id="2_k7o7a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_awxxt"]
+size = Vector2(32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_awxxt"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.078431375, 0.09411765, 0.14117648, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Enemy" type="PathFollow2D" unique_id=1337797436]
+rotates = false
+loop = false
+script = ExtResource("1_hpe7p")
+
+[node name="status_overlay" type="Sprite2D" parent="." unique_id=906533719]
+
+[node name="VisualSprite" type="Sprite2D" parent="." unique_id=1489371146]
+scale = Vector2(0.3, 0.3)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=608400593]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=272731042]
+shape = SubResource("RectangleShape2D_awxxt")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2005440645]
+z_index = 2
+offset_left = -65.0
+offset_top = -45.0
+offset_right = 65.0
+offset_bottom = -15.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_awxxt")
+
+[node name="WordLabel" type="RichTextLabel" parent="PanelContainer" unique_id=294377915]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/normal_font = ExtResource("2_8axbs")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1521886730]
+energy = 1.5
+range_layer_min = -100
+range_item_cull_mask = 2
+texture = ExtResource("2_k7o7a")

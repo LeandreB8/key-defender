@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dfcvmsyl2eibp"]
+
+[ext_resource type="Script" uid="uid://bbiors3tcplpe" path="res://scripts/BaseCPU.gd" id="1_7oyir"]
+[ext_resource type="Texture2D" uid="uid://hbicqs8pc3sf" path="res://assets/sprites/micro_processeur.png" id="1_ilwxw"]
+[ext_resource type="Texture2D" uid="uid://bcvtyibs0idkg" path="res://assets/sprites/light_glow.png" id="3_mys23"]
+
+[node name="BaseCPU" type="Node2D" unique_id=7888033]
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_7oyir")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=161444559]
+texture = ExtResource("1_ilwxw")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1698611822]
+energy = 1.5
+range_layer_min = -100
+range_item_cull_mask = 2
+texture = ExtResource("3_mys23")
+texture_scale = 4.62
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1162899491]
+offset_left = -60.000008
+offset_top = -87.49997
+offset_right = 59.999992
+offset_bottom = -60.49997

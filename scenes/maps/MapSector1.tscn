@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://map_sector_1_001"]
+
+[ext_resource type="Script" uid="uid://c7pc8wcbj0wln" path="res://scripts/core/EnemyPath.gd" id="1_enemypath"]
+[ext_resource type="Script" path="res://scripts/core/LevelMap.gd" id="1_map"]
+[ext_resource type="PackedScene" uid="uid://ba522mvtvwo8y" path="res://scenes/towers/TowerSlot.tscn" id="2_slot"]
+[ext_resource type="PackedScene" uid="uid://2buuh0ow5g7c" path="res://scenes/towers/Tower.tscn" id="3_tower"]
+[ext_resource type="PackedScene" uid="uid://dfcvmsyl2eibp" path="res://scenes/BaseCPU.tscn" id="4_cpu"]
+
+[sub_resource type="Curve2D" id="Curve2D_sector1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -128, 581.3158, 0, 0, 0, 0, 992, 581.3158, 0, 0, 0, 0, 1056, 520.6842, 0, 0, 0, 0, 1056, 399.42105, 0, 0, 0, 0, 992, 338.78946, 0, 0, 0, 0, 320, 338.78946, 0, 0, 0, 0, 256, 278.1579, 0, 0, 0, 0, 256, 187.21053, 0, 0, 0, 0, 320, 126.57895, 0, 0, 0, 0, 896, 126.57895)
+}
+point_count = 10
+
+[node name="MapSector1" type="Node2D"]
+script = ExtResource("1_map")
+cpu_position = Vector2(959, 169)
+
+[node name="Paths" type="Node2D" parent="."]
+
+[node name="EnemyPath" type="Path2D" parent="Paths"]
+position = Vector2(0, -5.6111145)
+scale = Vector2(1, 1.0555556)
+curve = SubResource("Curve2D_sector1")
+script = ExtResource("1_enemypath")
+
+[node name="Slots" type="Node2D" parent="."]
+
+[node name="TowerSlot" parent="Slots" instance=ExtResource("2_slot")]
+position = Vector2(224, 430)
+tower_scene = ExtResource("3_tower")
+
+[node name="TowerSlot2" parent="Slots" instance=ExtResource("2_slot")]
+position = Vector2(576, 430)
+tower_scene = ExtResource("3_tower")
+
+[node name="TowerSlot3" parent="Slots" instance=ExtResource("2_slot")]
+position = Vector2(864, 430)
+tower_scene = ExtResource("3_tower")
+
+[node name="TowerSlot4" parent="Slots" instance=ExtResource("2_slot")]
+position = Vector2(704, 256)
+tower_scene = ExtResource("3_tower")
+
+[node name="TowerSlot5" parent="Slots" instance=ExtResource("2_slot")]
+position = Vector2(448, 256)
+tower_scene = ExtResource("3_tower")
+
+[node name="BaseCPU" parent="." instance=ExtResource("4_cpu")]
+z_index = 100
+position = Vector2(959, 169)

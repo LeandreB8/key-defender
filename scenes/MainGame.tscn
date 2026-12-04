@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://mjnoda5scj6o"]
+
+[ext_resource type="Script" uid="uid://b4ux42fkpbek8" path="res://scripts/core/TypingManager.gd" id="1_hat22"]
+[ext_resource type="Script" uid="uid://4hvsynyuel4j" path="res://scripts/MainGame.gd" id="1_x628s"]
+[ext_resource type="PackedScene" uid="uid://bbks2f83gbg47" path="res://scenes/enemies/Enemy.tscn" id="1_xej52"]
+[ext_resource type="Script" uid="uid://c7pc8wcbj0wln" path="res://scripts/core/EnemyPath.gd" id="2_1hpqh"]
+[ext_resource type="Texture2D" uid="uid://c1a5qietfc86t" path="res://assets/sprites/carte_mere.png" id="2_7f7ne"]
+[ext_resource type="Script" uid="uid://chd42w3sr0t2o" path="res://scripts/core/WaveManager.gd" id="3_p73vr"]
+[ext_resource type="PackedScene" uid="uid://cnmtxpjor7pkn" path="res://scenes/ui/HUD.tscn" id="4_t4bxf"]
+[ext_resource type="PackedScene" uid="uid://ba522mvtvwo8y" path="res://scenes/towers/TowerSlot.tscn" id="6_fpdtd"]
+[ext_resource type="PackedScene" uid="uid://2buuh0ow5g7c" path="res://scenes/towers/Tower.tscn" id="7_1hpqh"]
+[ext_resource type="PackedScene" uid="uid://dfcvmsyl2eibp" path="res://scenes/BaseCPU.tscn" id="10_rtryj"]
+[ext_resource type="Script" uid="uid://chv2objppesd4" path="res://scripts/ui/VictoryScreen.gd" id="11_vs82q"]
+
+[sub_resource type="Environment" id="Environment_awxxt"]
+glow_enabled = true
+glow_intensity = 1.2
+glow_bloom = 0.2
+
+[sub_resource type="Curve2D" id="Curve2D_5pyam"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -128, 581.3158, 0, 0, 0, 0, 992, 581.3158, 0, 0, 0, 0, 1056, 520.6842, 0, 0, 0, 0, 1056, 399.42105, 0, 0, 0, 0, 992, 338.78946, 0, 0, 0, 0, 320, 338.78946, 0, 0, 0, 0, 256, 278.1579, 0, 0, 0, 0, 256, 187.21053, 0, 0, 0, 0, 320, 126.57895, 0, 0, 0, 0, 896, 126.57895)
+}
+point_count = 10
+
+[node name="MainGame" type="Node2D" unique_id=1285756683]
+script = ExtResource("1_x628s")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1142039465]
+layer = -100
+
+[node name="Background" type="TextureRect" parent="CanvasLayer" unique_id=1440243251]
+light_mask = 2
+z_index = -100
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_7f7ne")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CanvasModulate" type="CanvasModulate" parent="CanvasLayer" unique_id=1377620085]
+color = Color(0.1882353, 0.21960784, 0.28235295, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=473902440]
+environment = SubResource("Environment_awxxt")
+
+[node name="EnemyPath" type="Path2D" parent="." unique_id=1374835886]
+position = Vector2(0, -5.6111145)
+scale = Vector2(1, 1.0555556)
+curve = SubResource("Curve2D_5pyam")
+script = ExtResource("2_1hpqh")
+
+[node name="TypingManager" type="Node" parent="." unique_id=858605788 node_paths=PackedStringArray("enemy_path", "slots_container", "hud")]
+script = ExtResource("1_hat22")
+enemy_path = NodePath("../EnemyPath")
+slots_container = NodePath("../Slots")
+hud = NodePath("../HUD")
+
+[node name="WaveManager" type="Node" parent="." unique_id=117360472 node_paths=PackedStringArray("enemy_path", "hud", "typing_manager")]
+script = ExtResource("3_p73vr")
+enemy_scene = ExtResource("1_xej52")
+enemy_path = NodePath("../EnemyPath")
+hud = NodePath("../HUD")
+typing_manager = NodePath("../TypingManager")
+
+[node name="HUD" parent="." unique_id=339169422 instance=ExtResource("4_t4bxf")]
+
+[node name="Slots" type="Node2D" parent="." unique_id=284886616]
+
+[node name="TowerSlot" parent="Slots" unique_id=978739868 instance=ExtResource("6_fpdtd")]
+position = Vector2(224, 480)
+tower_scene = ExtResource("7_1hpqh")
+
+[node name="TowerSlot2" parent="Slots" unique_id=867700509 instance=ExtResource("6_fpdtd")]
+position = Vector2(576, 480)
+tower_scene = ExtResource("7_1hpqh")
+
+[node name="TowerSlot3" parent="Slots" unique_id=649670 instance=ExtResource("6_fpdtd")]
+position = Vector2(864, 480)
+tower_scene = ExtResource("7_1hpqh")
+
+[node name="TowerSlot4" parent="Slots" unique_id=721350762 instance=ExtResource("6_fpdtd")]
+position = Vector2(704, 256)
+tower_scene = ExtResource("7_1hpqh")
+
+[node name="TowerSlot5" parent="Slots" unique_id=1812455818 instance=ExtResource("6_fpdtd")]
+position = Vector2(448, 256)
+tower_scene = ExtResource("7_1hpqh")
+
+[node name="BaseCPU" parent="." unique_id=7888033 instance=ExtResource("10_rtryj")]
+z_index = 100
+position = Vector2(959, 169)
+
+[node name="VictoryLayer" type="CanvasLayer" parent="." unique_id=892865568]
+
+[node name="VictoryScreen" type="Control" parent="VictoryLayer" unique_id=1726925463]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("11_vs82q")
+
+[node name="Dimmer" type="ColorRect" parent="VictoryLayer/VictoryScreen" unique_id=1288748241]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.019607844, 0.03137255, 0.06666667, 0.7529412)
+
+[node name="CenterContainer" type="CenterContainer" parent="VictoryLayer/VictoryScreen/Dimmer" unique_id=983057674]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VictoryLayer/VictoryScreen/Dimmer/CenterContainer" unique_id=1477173210]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VictoryLayer/VictoryScreen/Dimmer/CenterContainer/PanelContainer" unique_id=77637110]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VictoryLayer/VictoryScreen/Dimmer/CenterContainer/PanelContainer/MarginContainer" unique_id=548927826]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="VictoryLayer/VictoryScreen/Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1326938063]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="VictoryLayer/VictoryScreen/Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=3498929]
+layout_mode = 2
+
+[node name="Status" type="Label" parent="VictoryLayer/VictoryScreen/Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1562177104]
+layout_mode = 2
+
+[node name="Prompt" type="Label" parent="VictoryLayer/VictoryScreen/Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1866806630]
+layout_mode = 2

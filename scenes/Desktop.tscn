@@ -1,0 +1,463 @@
+[gd_scene format=3 uid="uid://qfspikrfwpqc"]
+
+[ext_resource type="Script" uid="uid://l7fw2o1ivv7w" path="res://scripts/Desktop.gd" id="1_eysme"]
+[ext_resource type="Texture2D" uid="uid://bwyc07furnf7e" path="res://playerData/fond_d_ecran.jpg" id="2_a1iwr"]
+[ext_resource type="PackedScene" uid="uid://bff5sqwwf8ko" path="res://scenes/DesktopIcon.tscn" id="3_5mnb0"]
+[ext_resource type="Texture2D" uid="uid://c8wl5beujwu5f" path="res://assets/textures/icons/dossier.png" id="4_a1iwr"]
+[ext_resource type="Texture2D" uid="uid://ckml63xrmb31e" path="res://assets/textures/icons/settings.png" id="5_5mnb0"]
+[ext_resource type="Texture2D" uid="uid://hbicqs8pc3sf" path="res://assets/sprites/micro_processeur.png" id="6_cpu"]
+[ext_resource type="FontFile" uid="uid://bagj0hqcn5c4o" path="res://assets/fonts/ShareTechMono.ttf" id="7_mono"]
+[ext_resource type="FontFile" uid="uid://qsu6o2ii3ba3" path="res://assets/fonts/Audiowide.ttf" id="8_audio"]
+[ext_resource type="Texture2D" uid="uid://bh3cu0cnojru3" path="res://assets/textures/icons/power_normal.svg" id="9_power"]
+[ext_resource type="Texture2D" uid="uid://cfq8w7n2cykp2" path="res://assets/sprites/money.png" id="10_money"]
+[ext_resource type="Texture2D" uid="uid://dsrxt5alu6qit" path="res://assets/textures/icons/store.png" id="11_store"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_taskbar"]
+bg_color = Color(0.0392157, 0.0666667, 0.12549, 0.95)
+border_width_top = 2
+border_color = Color(0.219608, 0.741176, 0.968627, 0.75)
+shadow_color = Color(0, 0, 0, 0.65)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_osbtn"]
+bg_color = Color(0.0784314, 0.137255, 0.235294, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.219608, 0.741176, 0.968627, 0.5)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_osbtn_hover"]
+bg_color = Color(0.121569, 0.223529, 0.380392, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.85, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_osbtn_pressed"]
+bg_color = Color(0.043137, 0.082353, 0.156863, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.219608, 0.741176, 0.968627, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_vsep"]
+color = Color(0.219608, 0.741176, 0.968627, 0.3)
+vertical = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_osmenu"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.0392157, 0.0705882, 0.141176, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.219608, 0.741176, 0.968627, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menubtn_normal"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.0784314, 0.133333, 0.227451, 0.6)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.180392, 0.34902, 0.521569, 0.4)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menubtn_hover"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.137255, 0.243137, 0.403922, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.219608, 0.741176, 0.968627, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_hsep"]
+color = Color(0.219608, 0.741176, 0.968627, 0.3)
+
+[node name="Desktop" type="Control" unique_id=311469149]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_eysme")
+
+[node name="Wallpaper" type="TextureRect" parent="." unique_id=984291345]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_a1iwr")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Taskbar" type="Panel" parent="." unique_id=1572361347]
+z_index = 150
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -46.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_taskbar")
+
+[node name="TaskbarMargin" type="MarginContainer" parent="Taskbar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 4
+
+[node name="TaskbarLayout" type="HBoxContainer" parent="Taskbar/TaskbarMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="OSMenuButton" type="Button" parent="Taskbar/TaskbarMargin/TaskbarLayout" unique_id=2075416001]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("StyleBoxFlat_osbtn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_osbtn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_osbtn_pressed")
+theme_override_styles/normal = SubResource("StyleBoxFlat_osbtn")
+
+[node name="CenterContainer" type="CenterContainer" parent="Taskbar/TaskbarMargin/TaskbarLayout/OSMenuButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="OSLogo" type="TextureRect" parent="Taskbar/TaskbarMargin/TaskbarLayout/OSMenuButton/CenterContainer"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_cpu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Sep1" type="VSeparator" parent="Taskbar/TaskbarMargin/TaskbarLayout"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_vsep")
+
+[node name="AppsContainer" type="HBoxContainer" parent="Taskbar/TaskbarMargin/TaskbarLayout" unique_id=2075416002]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="FilesIcon" parent="Taskbar/TaskbarMargin/TaskbarLayout/AppsContainer" unique_id=1096490903 instance=ExtResource("3_5mnb0")]
+layout_mode = 2
+app_id = "explorer"
+icon_texture = ExtResource("4_a1iwr")
+app_name = "Explorateur"
+
+[node name="StoreIcon" parent="Taskbar/TaskbarMargin/TaskbarLayout/AppsContainer" unique_id=2108196339 instance=ExtResource("3_5mnb0")]
+layout_mode = 2
+app_id = "store"
+icon_texture = ExtResource("11_store")
+app_name = "Boutique"
+
+[node name="SettingsIcon" parent="Taskbar/TaskbarMargin/TaskbarLayout/AppsContainer" unique_id=2108196338 instance=ExtResource("3_5mnb0")]
+layout_mode = 2
+app_id = "settings"
+icon_texture = ExtResource("5_5mnb0")
+app_name = "Paramètres"
+
+[node name="Spacer" type="Control" parent="Taskbar/TaskbarMargin/TaskbarLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="SystemTray" type="HBoxContainer" parent="Taskbar/TaskbarMargin/TaskbarLayout"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CreditsBox" type="HBoxContainer" parent="Taskbar/TaskbarMargin/TaskbarLayout/SystemTray"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="CoinIcon" type="TextureRect" parent="Taskbar/TaskbarMargin/TaskbarLayout/SystemTray/CreditsBox"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+texture = ExtResource("10_money")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CreditsLabel" type="Label" parent="Taskbar/TaskbarMargin/TaskbarLayout/SystemTray/CreditsBox" unique_id=2075416009]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843137, 0, 1)
+theme_override_fonts/font = ExtResource("7_mono")
+theme_override_font_sizes/font_size = 13
+text = "0"
+vertical_alignment = 1
+
+[node name="TraySep1" type="VSeparator" parent="Taskbar/TaskbarMargin/TaskbarLayout/SystemTray"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_vsep")
+
+[node name="StatusBox" type="HBoxContainer" parent="Taskbar/TaskbarMargin/TaskbarLayout/SystemTray"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StatusDot" type="Label" parent="Taskbar/TaskbarMargin/TaskbarLayout/SystemTray/StatusBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.290196, 0.870588, 0.501961, 1)
+theme_override_fonts/font = ExtResource("7_mono")
+theme_override_font_sizes/font_size = 13
+text = "●"
+vertical_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="Taskbar/TaskbarMargin/TaskbarLayout/SystemTray/StatusBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.290196, 0.870588, 0.501961, 1)
+theme_override_fonts/font = ExtResource("7_mono")
+theme_override_font_sizes/font_size = 12
+text = "EN LIGNE"
+vertical_alignment = 1
+
+[node name="TraySep2" type="VSeparator" parent="Taskbar/TaskbarMargin/TaskbarLayout/SystemTray"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_vsep")
+
+[node name="ClockLabel" type="Label" parent="Taskbar/TaskbarMargin/TaskbarLayout/SystemTray" unique_id=2075416003]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.878431, 0.94902, 0.996078, 1)
+theme_override_fonts/font = ExtResource("7_mono")
+theme_override_font_sizes/font_size = 13
+text = "12:00:00"
+vertical_alignment = 1
+
+[node name="OSMenuPanel" type="PanelContainer" parent="." unique_id=2075416004]
+visible = false
+modulate = Color(1, 1, 1, 0)
+z_index = 200
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -430.0
+offset_right = 290.0
+offset_bottom = -54.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_osmenu")
+
+[node name="MenuVBox" type="VBoxContainer" parent="OSMenuPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderBox" type="HBoxContainer" parent="OSMenuPanel/MenuVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderIcon" type="TextureRect" parent="OSMenuPanel/MenuVBox/HeaderBox"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+texture = ExtResource("6_cpu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OSName" type="Label" parent="OSMenuPanel/MenuVBox/HeaderBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.968627, 1)
+theme_override_fonts/font = ExtResource("8_audio")
+theme_override_font_sizes/font_size = 13
+text = "KEY DEFENDER"
+vertical_alignment = 1
+
+[node name="HSep1" type="HSeparator" parent="OSMenuPanel/MenuVBox"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_hsep")
+
+[node name="AppsSectionTitle" type="Label" parent="OSMenuPanel/MenuVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.392157, 0.454902, 0.545098, 1)
+theme_override_fonts/font = ExtResource("7_mono")
+theme_override_font_sizes/font_size = 10
+text = "APPLICATIONS"
+
+[node name="MenuExplorerBtn" type="Button" parent="OSMenuPanel/MenuVBox" unique_id=2075416005]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_fonts/font = ExtResource("7_mono")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/focus = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_menubtn_normal")
+text = "  Explorateur"
+icon = ExtResource("4_a1iwr")
+alignment = 0
+expand_icon = true
+
+[node name="MenuStoreBtn" type="Button" parent="OSMenuPanel/MenuVBox" unique_id=2075416010]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_fonts/font = ExtResource("7_mono")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/focus = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_menubtn_normal")
+text = "  Boutique"
+icon = ExtResource("11_store")
+alignment = 0
+expand_icon = true
+
+[node name="MenuSettingsBtn" type="Button" parent="OSMenuPanel/MenuVBox" unique_id=2075416006]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_fonts/font = ExtResource("7_mono")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/focus = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_menubtn_normal")
+text = "  Paramètres"
+icon = ExtResource("5_5mnb0")
+alignment = 0
+expand_icon = true
+
+[node name="HSepSystem" type="HSeparator" parent="OSMenuPanel/MenuVBox"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_hsep")
+
+[node name="SystemSectionTitle" type="Label" parent="OSMenuPanel/MenuVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.392157, 0.454902, 0.545098, 1)
+theme_override_fonts/font = ExtResource("7_mono")
+theme_override_font_sizes/font_size = 10
+text = "GESTION DU SYSTÈME"
+
+[node name="MenuResetDataBtn" type="Button" parent="OSMenuPanel/MenuVBox" unique_id=2075416011]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.95, 0.5, 0.5, 1)
+theme_override_fonts/font = ExtResource("7_mono")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/focus = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_menubtn_normal")
+text = "  🗑 Réinitialiser Données"
+alignment = 0
+
+[node name="MenuAdminBtn" type="Button" parent="OSMenuPanel/MenuVBox" unique_id=2075416012]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.95, 0.75, 0.25, 1)
+theme_override_fonts/font = ExtResource("7_mono")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/focus = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_menubtn_normal")
+text = "  🔑 Mode Administrateur"
+alignment = 0
+
+[node name="MenuAdminMoneyBtn" type="Button" parent="OSMenuPanel/MenuVBox" unique_id=2075416013]
+visible = false
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.22, 0.74, 0.97, 1)
+theme_override_fonts/font = ExtResource("7_mono")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/focus = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_menubtn_normal")
+text = "  💰 Modifier l'argent (Admin)"
+alignment = 0
+
+[node name="HSep2" type="HSeparator" parent="OSMenuPanel/MenuVBox"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_hsep")
+
+[node name="MenuRebootBtn" type="Button" parent="OSMenuPanel/MenuVBox" unique_id=2075416007]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.65, 0.72, 0.8, 1)
+theme_override_fonts/font = ExtResource("7_mono")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/focus = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_menubtn_normal")
+text = "  🔄 Redémarrer"
+alignment = 0
+
+[node name="MenuShutdownBtn" type="Button" parent="OSMenuPanel/MenuVBox" unique_id=2075416008]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.972549, 0.443137, 0.443137, 1)
+theme_override_fonts/font = ExtResource("7_mono")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/focus = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menubtn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_menubtn_normal")
+text = "  ⏻ Arrêter"
+icon = ExtResource("9_power")
+alignment = 0
+expand_icon = true

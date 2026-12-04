@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bff5sqwwf8ko"]
+
+[ext_resource type="Script" uid="uid://c2qo2tbpi3ea4" path="res://scripts/DesktopIcon.gd" id="1_nj7gu"]
+[ext_resource type="FontFile" uid="uid://bagj0hqcn5c4o" path="res://assets/fonts/ShareTechMono.ttf" id="2_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+bg_color = Color(0.22, 0.74, 0.97, 0.18)
+border_width_bottom = 2
+border_color = Color(0.22, 0.74, 0.97, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tooltip"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.043137, 0.070588, 0.141176, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.74, 0.97, 0.8)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.65)
+shadow_size = 4
+
+[node name="DesktopIcon" type="Control" unique_id=1096490903]
+custom_minimum_size = Vector2(44, 38)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 44.0
+offset_bottom = 38.0
+pivot_offset = Vector2(22, 19)
+mouse_filter = 0
+script = ExtResource("1_nj7gu")
+
+[node name="HoverBg" type="Panel" parent="." unique_id=1096490904]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hover")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1096490905]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="CenterContainer" unique_id=1552662053]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+pivot_offset = Vector2(15, 15)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tooltip" type="PanelContainer" parent="." unique_id=1096490906]
+modulate = Color(1, 1, 1, 0)
+z_index = 100
+layout_mode = 0
+offset_top = -36.0
+offset_right = 100.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tooltip")
+
+[node name="AppName" type="Label" parent="Tooltip" unique_id=282557533]
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.88, 0.95, 1, 1)
+text = "App"
+horizontal_alignment = 1
+vertical_alignment = 1
