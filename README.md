@@ -1,28 +1,33 @@
 # KeyDefender
 
-Jeu vidéo d'arcade et de dactylographie dans un environnement de bureau simulé, développé avec **Godot Engine 4** (GDScript).
+Jeu hybride **Tower Defense & Dactylographie** dans un environnement de système d'exploitation simulé, développé avec **Godot Engine 4** (GDScript).
 
 > **Période de développement :** Août – Octobre 2026  
-> **Auteur :** Léandre BAUDET (Licence 3 Informatique – Le Mans Université)
+> **Auteur :** Léandre BAUDET (Licence 3 Informatique – Le Mans Université)  
+> **Téléchargement :** Voir la [Release v1.0](https://github.com/LeandreB8/key-defender/releases/tag/v1.0) (Windows, Linux, Web)
 
 ---
 
 ## Présentation
 
-**KeyDefender** plonge le joueur dans un système d'exploitation simulé (écran de démarrage, bureau interactif, explorateur de fichiers, boutique de thèmes, paramètres) où il doit défendre son CPU en tapant rapidement des mots générés par une banque de mots dynamique.
+**KeyDefender** plonge le joueur au cœur d'un OS simulé où des menaces informatiques (virus, chevaux de Troie, ransomwares, attaques DDoS, rootkits) avancent sur les circuits d'une carte mère pour atteindre le **CPU**. Pour défendre le système, le joueur combine **frappe rapide au clavier** et **placement stratégique de tourelles**.
 
 ### Fonctionnalités principales
-- **Environnement OS simulé** : écran de boot (`BootScreen.gd`), bureau et icônes interactives (`Desktop.gd`, `DesktopIcon.gd`), applications intégrées (`ExplorerApp.gd`, `SettingsApp.gd`, `ThemeStoreApp.gd`).
-- **Gameplay de défense au clavier** : gestion du CPU (`BaseCPU.gd`), boucle de jeu principale (`MainGame.gd`) et banque de mots (`WordBank`).
-- **Gestion de profils et audio** : sauvegarde de progression (`ProfileManager.gd`), gestion sonore (`AudioManager`) et architecture modulaire (`scripts/autoload/`, `scripts/core/`, `scripts/ui/`).
-- **Support export web local** : script utilitaire Python (`serve_game.py`) pour tester le jeu dans un navigateur.
+- **Gameplay hybride Tower Defense + Dactylographie** :
+  - Destruction d'ennemis par frappe de mots (`TypingManager.gd`) avec banque multilingue **FR / EN** sur **4 niveaux de difficulté** (`data/words/`) et calcul de précision en temps réel.
+  - **4 types de tourelles évolutives** (`Tower.gd`) : **Frost** (ralentissement), **Stun** (étourdissement par arc électrique), **Push** (recul) et **Bounty** (économie), ciblant dynamiquement l'ennemi le plus proche du CPU.
+  - **Bestiaire cybersécurité** : Virus, Cheval de Troie, Ransomware, Minions DDoS, Boss DDoS et Boss Rootkit (`scripts/core/`).
+- **Progression & cartes variées** :
+  - Niveaux à 1, 2 ou 3 voies (`2.1_dual_path.exe`, `2.2_tri_path.exe`, `3.1_kernel_panic.exe`, `3.2_botnet_overload.exe`, `3.3_zero_hour.exe`) et un **mode infini** (`benchmark_infinite.exe`).
+- **Interface OS simulée complète** :
+  - Écran de démarrage (`BootScreen.gd`), bureau interactif (`Desktop.gd`, `DesktopIcon.gd`), explorateur de niveaux (`ExplorerApp.gd`), boutique de thèmes (`ThemeStoreApp.gd`), paramètres (`SettingsApp.gd`), sauvegarde de profil (`ProfileManager.gd`) et audio complet (`AudioManager.gd`).
 
 ---
 
 ## Stack technique
 - **Moteur :** Godot Engine 4 (GL Compatibility)
-- **Langages :** GDScript, Python (serveur local de test)
-- **Architecture :** Autoload singletons (`GameManager`, `WordBank`, `AudioManager`, `ProfileManager`), séparation `scenes/`, `scripts/`, `assets/`, `data/`.
+- **Langages :** GDScript, Python (`serve_game.py` pour tester l'export web en local)
+- **Architecture :** Singletons Autoload (`GameManager`, `WordBank`, `AudioManager`, `ProfileManager`), scènes et scripts modulaires (`scenes/`, `scripts/core/`, `scripts/ui/`).
 
 ---
 
@@ -32,4 +37,5 @@ Jeu vidéo d'arcade et de dactylographie dans un environnement de bureau simulé
    ```bash
    git clone https://github.com/LeandreB8/key-defender.git
    ```
-2. Ouvrir le dossier dans **Godot Engine 4** et lancer la scène principale (`project.godot`).
+2. Ouvrir le dossier dans **Godot Engine 4** et lancer le projet (`project.godot`).
+3. Ou télécharger directement l'exécutable dans la [Release v1.0](https://github.com/LeandreB8/key-defender/releases/tag/v1.0).
